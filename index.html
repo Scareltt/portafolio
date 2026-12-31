@@ -147,6 +147,25 @@ main{overflow:clip}
 @media(max-width:640px){.logos{inset:9% 14% 33%}.cur{width:24px;right:-20px;bottom:-20px}.sub{padding-top:8px}}
 @media(max-width:640px){.pola{width:min(250px,64vw)}.sec{padding-top:92px}}
 @media(max-width:860px){.two,.about{grid-template-columns:minmax(0,1fr)}.two .stage{order:-1}.deco.r{right:-16vw}}
+/* márgenes */
+:root{--m:20px;--box:1120px}
+@media(min-width:701px){:root{--m:clamp(48px,8vw,150px)}
+.wrap{width:100%;max-width:calc(var(--box) + 2*var(--m));padding-inline:var(--m)}
+.big{font-size:clamp(72px,11.4vw,150px)}.about .big{font-size:clamp(64px,9.4vw,124px)}
+.hw{max-width:calc(min(var(--box),142vh) + 2*var(--m))}.f1,.f2{width:clamp(170px,24vw,360px)}.sel{font-size:clamp(20px,2.2vw,30px)}.yr{font-size:clamp(24px,2.6vw,36px)}
+.sec{padding-top:clamp(84px,8vw,120px)}.deco{width:clamp(150px,20vw,290px)}
+.pola{width:min(290px,100%)}.pola span{font-size:clamp(96px,12vw,150px)}
+.nm{font-size:clamp(34px,5vw,62px)}.idx img{width:clamp(56px,7.5vw,96px)}
+.gal,.pano{width:min(var(--box),calc(100% - 2*var(--m)));margin-inline:auto}.gal{padding-inline:18px;-webkit-mask:linear-gradient(90deg,transparent,#000 22px calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 22px calc(100% - 22px),transparent)}
+.pano{border-radius:26px}.pano img{height:clamp(300px,34vw,420px)}
+.card{height:clamp(250px,30vw,390px)}
+.rows{width:min(var(--box),calc(100% - 2*var(--m)));margin-inline:auto;overflow:clip;padding-block:30px;-webkit-mask:linear-gradient(90deg,transparent,#000 34px calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent,#000 34px calc(100% - 34px),transparent)}.row .card{height:clamp(210px,24vw,310px)}
+.duo{max-width:calc(900px + 2*var(--m))}
+.browser:not(.full){max-width:min(980px,132vh)}
+.ph{flex-basis:clamp(220px,23vw,280px)}.vids>div{justify-content:safe center}
+.carta{padding-inline:clamp(28px,5vw,72px)}.carta .phone{width:min(290px,100%)}.cinfo h3{font-size:clamp(52px,6.4vw,88px)}
+.band div{font-size:clamp(40px,5vw,68px)}.mail{font-size:clamp(20px,2.8vw,32px)}}
+@media(max-width:860px) and (min-width:701px){.carta .phone{margin:0 auto -52px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .big .c,.js .gal,.js .stage,.js .info,.js .screen,.js .soft .y{transform:none;translate:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="petal" d="M0 0C-30-42-27-100 0-100S30-42 0 0Z"/>
@@ -230,7 +249,7 @@ const frame=()=>{
   }
   rows.forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom<-200||b.top>vh+200)return;
     const p=Math.min(1,Math.max(0,(vh-b.top)/(vh+b.height)));
-    [...r.children].forEach((w,i)=>{const d=w.scrollWidth-innerWidth;w.style.transform=`translateX(${d<0?-d/2:-d*(i%2?1-p:p)}px)`})});
+    [...r.children].forEach((w,i)=>{const d=w.scrollWidth-r.clientWidth;w.style.transform=`translateX(${d<0?-d/2:-d*(i%2?1-p:p)}px)`})});
   let s=spots[0];for(const x of spots)if(x.getBoundingClientRect().top<vh*.45)s=x;
   fab.classList.toggle('no',y<vh*.5&&!menu.classList.contains('on'));
   if(s.id!==cur){cur=s.id;railBox.classList.toggle('lt-on',s.matches('.blue,.ink'));const main=s.classList.contains('proj')?'proyectos':cur;
